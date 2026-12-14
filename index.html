@@ -6267,5 +6267,40 @@ console.log('%c[v21.1] Kết xuất 3 báo cáo — KẾT QUẢ + CHẬM MUỘN 
 </script>
 <!-- ===================== HẾT PATCH v43 ===================== -->
 
+<!-- ===== v21.9 — BẢNG THÔNG BÁO DỪNG HỆ THỐNG (14/12/2026) — bật lên mỗi lần mở trang ===== -->
+<style>
+#tbHdpNen{position:fixed;inset:0;background:rgba(0,20,50,.55);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Segoe UI",Arial,sans-serif}
+#tbHdpHop{background:#fff;max-width:620px;width:100%;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.35);overflow:hidden}
+#tbHdpDau{background:#b71c1c;color:#fff;padding:14px 20px;font-size:19px;font-weight:700;letter-spacing:.3px}
+#tbHdpThan{padding:18px 22px;font-size:16px;line-height:1.6;color:#1a1a1a;text-align:justify}
+#tbHdpThan a{color:#0d47a1;font-weight:700;white-space:nowrap}
+#tbHdpThan b{color:#b71c1c}
+#tbHdpChan{padding:12px 22px 18px;text-align:right}
+#tbHdpNut{background:#0d47a1;color:#fff;border:0;border-radius:8px;padding:10px 26px;font-size:15px;font-weight:600;cursor:pointer}
+#tbHdpNut:hover{background:#08306b}
+</style>
+<div id="tbHdpNen" role="dialog" aria-modal="true" aria-labelledby="tbHdpDau">
+  <div id="tbHdpHop">
+    <div id="tbHdpDau">THÔNG BÁO</div>
+    <div id="tbHdpThan">
+      Kể từ ngày <b>1/1/2027</b>, hệ thống thí điểm "Theo dõi nhiệm vụ KV8" dừng hoạt động và chuyển sang hệ thống
+      <b>HDP - HQKV8 Digital Platform</b> tại địa chỉ:
+      <a href="https://10.57.224.204:3443" target="_blank" rel="noopener">https://10.57.224.204:3443</a> (mạng nội bộ)
+      với tên đăng nhập hoặc mã CBCC (trùng với hệ thống KPI - Digital Learning).<br><br>
+      Nếu có vướng mắc, liên hệ đ/c <b>Vi Trung Hiếu - 0378920509</b> để được hỗ trợ.<br><br>
+      Trân trọng!
+    </div>
+    <div id="tbHdpChan"><button id="tbHdpNut" type="button">Đã hiểu</button></div>
+  </div>
+</div>
+<script>
+(function(){
+  var nen=document.getElementById('tbHdpNen');
+  function dong(){ if(nen){ nen.style.display='none'; } }
+  document.getElementById('tbHdpNut').addEventListener('click',dong);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') dong(); });
+})();
+</script>
+<!-- ===== HẾT v21.9 ===== -->
 </body>
 </html>
